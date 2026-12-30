@@ -1786,7 +1786,7 @@ $('set-teilen').onclick=()=>{
 $('bild-teilen').onclick=async()=>{
   try{
     const f=new File([bildBlob],'heute-'+heute()+'.png',{type:'image/png'});
-    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Heute'});return}
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}
   }catch(e){if(e&&e.name==='AbortError')return}
   $('bild-hinweis').textContent='Teilen geht in dieser Vorschau nicht. Bild lange drücken und „Zu Fotos hinzufügen“ wählen. In der fertigen App öffnet sich hier das Teilen-Menü.';
 };
