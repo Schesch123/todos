@@ -87,7 +87,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20
 .sec.eigen.halten{transform:scale(.985);transition:transform .35s}
 #lmenu{position:fixed;z-index:45;min-width:180px;background:rgba(44,44,46,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:13px;box-shadow:0 10px 40px rgba(0,0,0,.5);overflow:hidden;transform-origin:top left;animation:lmAuf .22s cubic-bezier(.2,.9,.3,1.15)}
 #lmenu button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding:12px 16px;color:var(--red);font-size:17px}
-#lmenu button svg{width:20px;height:20px}
+#lmenu button svg{width:20px;height:20px}#lmenu button+button{border-top:.5px solid rgba(255,255,255,.12)}#lmenu button.um{color:var(--ink)}
 @keyframes lmAuf{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 .gl{font-size:13px;font-weight:600;color:var(--sub);margin:12px 16px 6px;display:flex;gap:8px;align-items:center}
 .gl i{font-style:normal;font-weight:400}
@@ -543,7 +543,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
     <button id="set-weg" class="rotx"><span id="set-weg-t">Alles löschen</span></button>
   </div>
   <p class="hinweis" style="margin:-14px 4px 22px;text-align:left">Deine Daten liegen nur auf diesem Gerät. Beide Backups enthalten Daten und App. Einmal pro Woche erinnert dich die App, beide herunterzuladen.</p>
-  <p class="hinweis" style="margin:0 4px 10px">To Dos · Version <span class="app-v">1.23.0</span> · Änderung Nr. <span class="app-nr">103</span></p>
+  <p class="hinweis" style="margin:0 4px 10px">To Dos · Version <span class="app-v">1.23.1</span> · Änderung Nr. <span class="app-nr">104</span></p>
 </div>
 
 <div class="sheet" id="s-liste" role="dialog" aria-label="Eigene Liste">
@@ -587,7 +587,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
   <canvas id="wasser" aria-hidden="true"></canvas>
   <figure><div class="tonreihe"><button class="ton" id="sperre-ton" aria-label="Regengeräusch einschalten" aria-pressed="false"><svg class="t-aus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="t-an" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg></button><button class="tmr" id="sperre-tmr" aria-label="Bildschirm-Timer: antippen zum Aktivieren, wischen zum Ändern" aria-pressed="false"><span class="rad" aria-hidden="true"><i data-k="-2"></i><i data-k="-1"></i><i data-k="0"></i><i data-k="1"></i><i data-k="2"></i></span><b id="tmr-z">5</b><span class="mn"> MIN</span></button></div><div class="maeander" id="sperre-dach"></div><p class="st">To Dos</p><div class="maeander"></div>
   <button class="auf" id="sperre-auf"><span class="symb"><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h16M13.5 5.5 20 12l-6.5 6.5"/></svg><svg class="kr" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="3.05" stroke-linecap="round" stroke-linejoin="round"><path d="M51 157.55A78 78 0 1 1 168 90M159 81.5l9 9.5 9-9.5"/></svg><svg class="fid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/><path d="M8.5 9v1.2M15.5 9v1.2M12 9v4.2h-1M9 16.2c1.8 1.3 4.2 1.3 6 0"/></svg></span><span id="sperre-txt">Tippen zum Entsperren</span></button>
-  <p class="sv">–&nbsp;&nbsp;Version <span class="app-v">1.23.0</span>&nbsp;&nbsp;–</p>
+  <p class="sv">–&nbsp;&nbsp;Version <span class="app-v">1.23.1</span>&nbsp;&nbsp;–</p>
   <p class="sf" id="sperre-f"></p></figure>
 </div>
 
@@ -1144,6 +1144,9 @@ function listeLoeschen(id){
   if(S.letzte.wann>=wannRad().length)S.letzte.wann=0;
   save();renderSetListen();alles();toast(n?'Liste gelöscht, '+n+' nach Irgendwann':'Liste gelöscht',u);
 }
+function listeUmbenennen(id){const x=(S.listen||[]).find(y=>y.id===id);if(!x)return;
+  const n=prompt('Neuer Name für die Liste',x.name);if(n===null)return;const neu=n.trim();if(!neu||neu===x.name)return;
+  const alt=x.name;x.name=neu;save();alles();toast('Umbenannt in „'+neu+'“',()=>{x.name=alt;save();alles()})}
 /* Eigene Liste: Titel lange drücken → kleines Menü mit „Löschen“ */
 let lmHalt=false;
 (()=>{const L=$('listen');let t=0,x0=0,y0=0,sh=null;
@@ -1153,9 +1156,9 @@ let lmHalt=false;
   L.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-eigen]');if(!h||e.target.closest('[data-plus]'))return;sh=h;x0=e.clientX;y0=e.clientY;
     h.closest('.sec').classList.add('halten');
     t=setTimeout(()=>{const id=h.dataset.eigen,r=h.querySelector('b').getBoundingClientRect();stopp();lmHalt=true;menuWeg();
-      const m=document.createElement('div');m.id='lmenu';m.innerHTML='<button type="button"><span>Löschen</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M10 11v6M14 11v6M6 7l1 12.5A1.5 1.5 0 0 0 8.5 21h7a1.5 1.5 0 0 0 1.5-1.5L18 7M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/></svg></button>';
+      const m=document.createElement('div');m.id='lmenu';m.innerHTML='<button type="button"><span>Löschen</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M10 11v6M14 11v6M6 7l1 12.5A1.5 1.5 0 0 0 8.5 21h7a1.5 1.5 0 0 0 1.5-1.5L18 7M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/></svg></button>'+(String(id).startsWith('l-')?'<button type="button" class="um"><span>Umbenennen</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button>':'');
       m.style.left=Math.max(12,Math.min(innerWidth-200,r.left))+'px';m.style.top=(r.bottom+8)+'px';document.body.appendChild(m);
-      m.querySelector('button').onclick=()=>{menuWeg();listeLoeschen(id)};
+      m.querySelector('button').onclick=()=>{menuWeg();listeLoeschen(id)};{const ub=m.querySelector('.um');if(ub)ub.onclick=()=>{menuWeg();listeUmbenennen(id)}}
       setTimeout(()=>document.addEventListener('pointerdown',aussen,true),0)},550)});
   L.addEventListener('pointermove',e=>{if(sh&&Math.hypot(e.clientX-x0,e.clientY-y0)>10)stopp()});
   ['pointerup','pointercancel'].forEach(n=>L.addEventListener(n,()=>{stopp();setTimeout(()=>{lmHalt=false},300)}));
