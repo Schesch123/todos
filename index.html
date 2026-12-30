@@ -152,7 +152,7 @@ nav.tabs button.on svg{color:var(--gold)}
 #toast:has(#tundo:not([hidden])){padding-right:6px;white-space:nowrap}
 #toast.an{transform:translate(-50%,0);opacity:1;visibility:visible}
 #bkh{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 214px);transform:translate(-50%,30px);opacity:0;visibility:hidden;transition:.25s;z-index:19;background:var(--card);box-shadow:var(--shadow);border:1px solid light-dark(rgba(0,0,0,.10),rgba(255,255,255,.16));border-radius:24px;display:flex;align-items:center;gap:14px;padding:6px 6px 6px 18px;font-size:15px;white-space:nowrap;min-height:52px}
-#pdfv{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column}#pdfv[hidden]{display:none}.pdfv-k{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;background:var(--card)}#pdfv-f{flex:1;border:0;width:100%;background:#fff}
+#pdfv{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column}#pdfv[hidden]{display:none}.pdfv-k{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;background:var(--card)}#pdfv-f{flex:1;position:relative;overflow:hidden;touch-action:none;background:#2a2a2c}#pdfv-in{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}#pdfv-in canvas{display:block;background:#fff;margin:0 auto 10px;box-shadow:0 2px 12px rgba(0,0,0,.5)}
 #bkh.an{transform:translate(-50%,0);opacity:1;visibility:visible}
 #bkh button{background:#c8a96b;color:#111;border:0;border-radius:18px;padding:10px 16px;font:inherit;font-weight:600}
 #tundo{color:var(--blue);font-weight:600;display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:20px;background:light-dark(rgba(0,122,255,.10),rgba(10,132,255,.18));border:1.5px solid light-dark(rgba(0,122,255,.55),rgba(10,132,255,.7))}
@@ -492,7 +492,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
   </div>
 </div>
 
-<div id="pdfv" hidden><div class="pdfv-k"><button class="lk" id="pdfv-zu">Schließen</button><b>Funktions-PDF</b><button class="lk b" id="pdfv-teil">Teilen</button></div><iframe id="pdfv-f" title="Funktions-PDF"></iframe></div>
+<div id="pdfv" hidden><div class="pdfv-k"><button class="lk" id="pdfv-zu">Schließen</button><b>Funktions-PDF</b><button class="lk b" id="pdfv-teil">Teilen</button></div><div id="pdfv-f"><div id="pdfv-in"></div></div></div>
 <div class="sheet" id="s-set" role="dialog" aria-label="Einstellungen">
   <div class="grab"></div>
   <div class="shd"><span style="width:60px"></span><b>Einstellungen</b><button class="lk b" data-zu>Fertig</button></div>
@@ -532,20 +532,18 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
     <button id="set-komplett"><span class="lb"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V7l-8-4Z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/></svg></i><span>Backup verschlüsselt<small class="sub" id="set-komplett-s" style="display:block"></small></span></span><span class="teil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16"/><path d="M12 14V2.5M8.5 6L12 2.5 15.5 6"/></svg></span></button>
     <button id="set-offen"><span class="lb"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 16c1.5 1 3.5 1 5 0"/></svg></i><span>Backup offen <small class="sub">(Face ID)</small></span></span><span class="teil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16"/><path d="M12 14V2.5M8.5 6L12 2.5 15.5 6"/></svg></span></button>
     <button id="set-beide"><span class="lb"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 16c1.5 1 3.5 1 5 0"/></svg></i><span>Beide herunterladen <small class="sub">(Face ID)</small></span></span><span class="teil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16"/><path d="M12 14V2.5M8.5 6L12 2.5 15.5 6"/></svg></span></button>
-    <button id="set-sichern"><span class="lb"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5v9.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V8.5M10 12.5h4"/></svg></i><span>Backup meine Daten <small class="sub">(ZIP)</small></span></span><span class="teil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16"/><path d="M12 14V2.5M8.5 6L12 2.5 15.5 6"/></svg></span></button>
-    <button id="set-code"><span class="lb"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8 4.5 12l4 4M15.5 8l4 4-4 4M13.5 6l-3 12"/></svg></i><span>Backup App-Code <small class="sub">(ZIP)</small></span></span><span class="teil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16"/><path d="M12 14V2.5M8.5 6L12 2.5 15.5 6"/></svg></span></button>
     <label for="set-laden-f" style="cursor:pointer"><span class="lb"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10l4 4 4-4M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></i>Backup wiederherstellen</span><span class="w chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span><input type="file" id="set-laden-f" accept=".zip,.json,application/zip,application/json" hidden></label>
   </div>
   <p class="gt">Funktions-PDF</p>
   <div class="gruppe ico">
-    <button id="set-pdf"><span class="lb"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 16c1.5 1 3.5 1 5 0"/></svg></i><span>Funktions-PDF ansehen <small class="sub" id="set-pdf-s" style="display:block">Noch keine PDF</small></span></span><span class="w chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span></button>
+    <button id="set-pdf"><span class="lb" style="min-width:0"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 16c1.5 1 3.5 1 5 0"/></svg></i><span style="min-width:0;overflow:hidden">Funktions-PDF ansehen <small class="sub" id="set-pdf-s" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Noch keine PDF</small></span></span><span class="w chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span></button>
     <label for="set-pdf-f" style="cursor:pointer"><span class="lb"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg></i><span id="set-pdf-l">PDF hochladen</span></span><span class="w chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></span><input type="file" id="set-pdf-f" accept="application/pdf,.pdf" hidden></label>
   </div>
   <div class="gruppe">
     <button id="set-weg" class="rotx"><span id="set-weg-t">Alles löschen</span></button>
   </div>
-  <p class="hinweis" style="margin:-14px 4px 22px;text-align:left">Deine Daten liegen nur auf diesem Gerät. „Backup verschlüsselt“ sichert Daten und App, Erweiterungen und die Funktions-PDF bleiben verschlüsselt. Einmal pro Woche erinnert dich die App daran. „Backup offen“ enthält alles lesbar und braucht Face ID. „Beide herunterladen“ speichert beide mit gleicher Nummer. „Backup App-Code“ ist nur die App, ohne deine Daten.</p>
-  <p class="hinweis" style="margin:0 4px 10px">To Dos · Version <span class="app-v">1.22.0</span> · Änderung Nr. <span class="app-nr">97</span></p>
+  <p class="hinweis" style="margin:-14px 4px 22px;text-align:left">Deine Daten liegen nur auf diesem Gerät. Beide Backups enthalten Daten und App, einmal pro Woche erinnert dich die App daran.</p>
+  <p class="hinweis" style="margin:0 4px 10px">To Dos · Version <span class="app-v">1.22.1</span> · Änderung Nr. <span class="app-nr">98</span></p>
 </div>
 
 <div class="sheet" id="s-liste" role="dialog" aria-label="Eigene Liste">
@@ -584,7 +582,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
   <canvas id="wasser" aria-hidden="true"></canvas>
   <figure><div class="tonreihe"><button class="ton" id="sperre-ton" aria-label="Regengeräusch einschalten" aria-pressed="false"><svg class="t-aus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="t-an" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg></button><button class="tmr" id="sperre-tmr" aria-label="Bildschirm-Timer: antippen zum Aktivieren, wischen zum Ändern" aria-pressed="false"><span class="rad" aria-hidden="true"><i data-k="-2"></i><i data-k="-1"></i><i data-k="0"></i><i data-k="1"></i><i data-k="2"></i></span><b id="tmr-z">5</b><span class="mn"> MIN</span></button></div><div class="maeander" id="sperre-dach"></div><p class="st">To Dos</p><div class="maeander"></div>
   <button class="auf" id="sperre-auf"><span class="symb"><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h16M13.5 5.5 20 12l-6.5 6.5"/></svg><svg class="kr" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="3.05" stroke-linecap="round" stroke-linejoin="round"><path d="M51 157.55A78 78 0 1 1 168 90M159 81.5l9 9.5 9-9.5"/></svg><svg class="fid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/><path d="M8.5 9v1.2M15.5 9v1.2M12 9v4.2h-1M9 16.2c1.8 1.3 4.2 1.3 6 0"/></svg></span><span id="sperre-txt">Tippen zum Entsperren</span></button>
-  <p class="sv">–&nbsp;&nbsp;Version <span class="app-v">1.22.0</span>&nbsp;&nbsp;–</p>
+  <p class="sv">–&nbsp;&nbsp;Version <span class="app-v">1.22.1</span>&nbsp;&nbsp;–</p>
   <p class="sf" id="sperre-f"></p></figure>
 </div>
 
@@ -1284,18 +1282,11 @@ async function teilenOderLaden(blob,name,titel){
 function zusatzLesen(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('todos.')&&k!==KEY&&k!==BK)o[k]=localStorage.getItem(k)}return Object.keys(o).length?o:null}
 function datenDatei(){const d={app:'todos',version:1,gesichert:new Date().toISOString(),S},ex=haken('backupDaten'),zs=zusatzLesen();if(ex)d.extra=ex;if(zs)d.zusatz=zs;return{name:'todos-daten.json',data:new TextEncoder().encode(JSON.stringify(d,null,1))}}
 async function codeDateien(){
-  const liste=['index.html','sw.js','x1.bin','manifest.webmanifest','icons/icon.svg','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png'],dateien=[];{const ex=haken('backupDateien');if(Array.isArray(ex))ex.forEach(n=>typeof n==='string'&&!liste.includes(n)&&liste.push(n))}
+  const liste=['index.html','sw.js','x1.bin','pdfjs/pdf.min.mjs','pdfjs/pdf.worker.min.mjs','pdfjs/LICENSE','manifest.webmanifest','icons/icon.svg','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png'],dateien=[];{const ex=haken('backupDateien');if(Array.isArray(ex))ex.forEach(n=>typeof n==='string'&&!liste.includes(n)&&liste.push(n))}
   try{for(const n of liste){const r=await fetch(n);if(!r.ok)throw n;dateien.push({name:'todos-app/'+n,data:new Uint8Array(await r.arrayBuffer())})}}
   catch(e){toast('App-Code konnte nicht geladen werden. Bitte mit Internet nochmal versuchen.');return null}
   dateien.push({name:'todos-app/.nojekyll',data:new Uint8Array(0)});return dateien;
 }
-$('set-sichern').onclick=async()=>{
-  await teilenOderLaden(zipMachen([datenDatei()]),'Daten ZIP '+datumDE()+' To-Do-App.zip','To Dos · Backup meine Daten');
-};
-$('set-code').onclick=async()=>{
-  const dateien=await codeDateien();if(!dateien)return;
-  await teilenOderLaden(zipMachen(dateien),'Code ZIP '+datumDE()+' To-Do-App.zip','To Dos · Backup App-Code');
-};
 function datumDE(){const d=new Date(),z=n=>String(n).padStart(2,'0');return z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()}
 /* Komplett-Backup (Daten + App) mit fortlaufender Nummer; wöchentliche Erinnerung */
 const BK='todos.backup.v1',bkLesen=()=>{try{return JSON.parse(localStorage.getItem(BK))||{}}catch(e){return{}}};
@@ -1323,10 +1314,35 @@ pdfAnzeigen();
 $('set-pdf-f').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
   if(!/pdf$/i.test(f.type||'')&&!/\.pdf$/i.test(f.name)){toast('Bitte eine PDF auswählen');return}
   try{const key=await tresorSchluessel(),v=await verschl(key,new Uint8Array(await f.arrayBuffer()));await tSet('pdf',{...v,name:f.name,am:Date.now()});pdfAnzeigen();toast('PDF verschlüsselt gespeichert')}catch(err){tFehler(err)}};
-let pdfUrl=null,pdfBlob=null;
-function pdfZu(){$('pdfv').hidden=true;$('pdfv-f').src='about:blank';if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=null;pdfBlob=null}
+let pdfBlob=null,pdfDoc=null;
+const PZ={z:1,x:0,y:0,w:0,h:0,p:new Map(),start:null,tipp:0};
+function pzSetzen(){const f=$('pdfv-f'),cw=f.clientWidth,ch=f.clientHeight,W=PZ.w*PZ.z,H=PZ.h*PZ.z;
+  PZ.x=W<=cw?(cw-W)/2:Math.min(0,Math.max(cw-W,PZ.x));PZ.y=H<=ch?(ch-H)/2:Math.min(0,Math.max(ch-H,PZ.y));
+  $('pdfv-in').style.transform='translate('+PZ.x+'px,'+PZ.y+'px) scale('+PZ.z+')'}
+function pzZoom(z,mx,my){z=Math.max(1,Math.min(5,z));const k=z/PZ.z;PZ.x=mx-(mx-PZ.x)*k;PZ.y=my-(my-PZ.y)*k;PZ.z=z;pzSetzen()}
+(()=>{const f=$('pdfv-f'),pos=e=>{const r=f.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  f.addEventListener('pointerdown',e=>{f.setPointerCapture(e.pointerId);PZ.p.set(e.pointerId,pos(e));PZ.start=null;
+    if(PZ.p.size===1){const t=performance.now(),[x,y]=pos(e);if(t-PZ.tipp<300){PZ.tipp=0;pzZoom(PZ.z>1.2?1:2.5,x,y)}else PZ.tipp=t}});
+  f.addEventListener('pointermove',e=>{if(!PZ.p.has(e.pointerId))return;const alt=PZ.p.get(e.pointerId),neu=pos(e);PZ.p.set(e.pointerId,neu);
+    if(PZ.p.size===1){PZ.x+=neu[0]-alt[0];PZ.y+=neu[1]-alt[1];pzSetzen();return}
+    const [a,b]=[...PZ.p.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+    if(!PZ.start){PZ.start={d,m};return}
+    PZ.x+=m[0]-PZ.start.m[0];PZ.y+=m[1]-PZ.start.m[1];pzZoom(PZ.z*d/PZ.start.d,m[0],m[1]);PZ.start={d,m}});
+  const los=e=>{PZ.p.delete(e.pointerId);PZ.start=null};f.addEventListener('pointerup',los);f.addEventListener('pointercancel',los);
+})();
+async function pdfMalen(daten){
+  const lib=await import('./pdfjs/pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc='./pdfjs/pdf.worker.min.mjs';
+  pdfDoc=await lib.getDocument({data:daten}).promise;const f=$('pdfv-f'),inn=$('pdfv-in'),cw=f.clientWidth-16,ch=f.clientHeight-16;inn.innerHTML='';
+  let hoehe=0,breite=0;
+  for(let n=1;n<=pdfDoc.numPages;n++){const s=await pdfDoc.getPage(n),v1=s.getViewport({scale:1}),fit=Math.min(cw/v1.width,ch/v1.height); // ganze Seite sichtbar
+    const scharf=Math.min(4096/Math.max(v1.width,v1.height),fit*Math.min(devicePixelRatio||2,3)*2.5),v=s.getViewport({scale:scharf}),c=document.createElement('canvas');
+    c.width=Math.round(v.width);c.height=Math.round(v.height);c.style.width=(v1.width*fit)+'px';c.style.height=(v1.height*fit)+'px';inn.appendChild(c);
+    await s.render({canvasContext:c.getContext('2d'),viewport:v}).promise;breite=Math.max(breite,v1.width*fit);hoehe+=v1.height*fit+10}
+  inn.style.width=breite+'px';PZ.w=breite;PZ.h=hoehe-10;PZ.z=1;PZ.x=0;PZ.y=8;pzSetzen()}
+function pdfZu(){$('pdfv').hidden=true;$('pdfv-in').innerHTML='';if(pdfDoc){try{pdfDoc.destroy()}catch(e){}}pdfDoc=null;pdfBlob=null}
 $('set-pdf').onclick=async()=>{let v;try{v=await tGet('pdf')}catch(e){}if(!v){toast('Noch keine PDF hochgeladen');return}
-  try{const key=await tresorSchluessel();pdfBlob=new Blob([await entschl(key,v)],{type:'application/pdf'});pdfBlob.n=v.name;pdfUrl=URL.createObjectURL(pdfBlob);$('pdfv-f').src=pdfUrl;$('pdfv').hidden=false}catch(err){tFehler(err)}};
+  try{const key=await tresorSchluessel(),d=await entschl(key,v);pdfBlob=new Blob([d],{type:'application/pdf'});pdfBlob.n=v.name;$('pdfv').hidden=false;
+    try{await pdfMalen(d.slice())}catch(err){toast('PDF konnte nicht angezeigt werden')}}catch(err){tFehler(err)}};
 $('pdfv-zu').onclick=pdfZu;
 $('pdfv-teil').onclick=()=>{if(pdfBlob)teilenOderLaden(pdfBlob,pdfBlob.n||'Funktions-PDF.pdf','Funktions-PDF')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!$('pdfv').hidden)pdfZu()}); // beim Verlassen der App sofort zu
@@ -1372,7 +1388,8 @@ $('set-laden-f').onchange=async e=>{
     else text=new TextDecoder().decode(u);
     const d=JSON.parse(text),n=d&&d.app==='todos'?d.S:null;
     if(!n||!Array.isArray(n.items)||!n.habits)throw 0;
-    if(!confirm('Backup vom '+(d.gesichert?new Date(d.gesichert).toLocaleDateString('de-DE'):'?')+' laden? Die aktuellen Daten werden ersetzt.'))return;
+    if(!confirm('Wirklich wiederherstellen?\n\nBackup vom '+(d.gesichert?new Date(d.gesichert).toLocaleDateString('de-DE'):'?')+'.\nALLE aktuellen To-dos, Habits und Statistiken werden dadurch ersetzt. Das lässt sich nicht rückgängig machen.\n\nDanach bitte mit Face ID bestätigen.'))return;
+    try{await tresorSchluessel()}catch(err){tFehler(err);return}
     const sp=S.sperre,tr=S.tresor;S=n;S.sperre=sp;if(!(d.tresor&&n.tresor))S.tresor=tr;S.geloescht=[];if(d.extra)haken('backupLaden',d.extra);if(d.extra&&typeof d.extra.g1==='string')localStorage.setItem('todos.t2',d.extra.g1);
     if(d.zusatz&&typeof d.zusatz==='object')for(const[k,v]of Object.entries(d.zusatz))if(k.startsWith('todos.')&&k!==KEY&&k!==BK&&typeof v==='string')localStorage.setItem(k,v);
     if(d.tresor&&d.tresor.pdf){const v=d.tresor.pdf;await tSet('pdf',{iv:v.iv,ct:unb64(v.ct),name:v.name,am:v.am});pdfAnzeigen()}wechsel();save();sheet(null);alles();toast('Backup geladen');

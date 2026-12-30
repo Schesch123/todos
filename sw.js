@@ -1,7 +1,7 @@
 /* To Dos – Service Worker: macht die App offline nutzbar.
    Bei jeder Änderung an Dateien VERSION erhöhen, damit das Update ankommt.
    Deine To-dos liegen im localStorage und sind davon nicht betroffen. */
-const VERSION = 'todos-v1.22.0';
+const VERSION = 'todos-v1.22.1';
 const DATEIEN = [
   './',
   './index.html',
@@ -10,6 +10,8 @@ const DATEIEN = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
+  './pdfjs/pdf.min.mjs',  // PDF-Anzeige (pdf.js, Apache-2.0)
+  './pdfjs/pdf.worker.min.mjs',
   './x1.bin',             // optionale Erweiterung (verschlüsselt)
 ];
 const SCHRIFTEN = ['fonts.googleapis.com', 'fonts.gstatic.com'];
