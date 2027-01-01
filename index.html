@@ -543,7 +543,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
     <button id="set-weg" class="rotx"><span id="set-weg-t">Alles löschen</span></button>
   </div>
   <p class="hinweis" style="margin:-14px 4px 22px;text-align:left">Deine Daten liegen nur auf diesem Gerät. Beide Backups enthalten Daten und App. Einmal pro Woche erinnert dich die App, beide herunterzuladen.</p>
-  <p class="hinweis" style="margin:0 4px 10px">To Dos · Version <span class="app-v">1.24.6</span> · Änderung Nr. <span class="app-nr">114</span></p>
+  <p class="hinweis" style="margin:0 4px 10px">To Dos · Version <span class="app-v">1.24.7</span> · Änderung Nr. <span class="app-nr">115</span></p>
 </div>
 
 <div class="sheet" id="s-liste" role="dialog" aria-label="Eigene Liste">
@@ -587,7 +587,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
   <canvas id="wasser" aria-hidden="true"></canvas>
   <figure><div class="tonreihe"><button class="ton" id="sperre-ton" aria-label="Regengeräusch einschalten" aria-pressed="false"><svg class="t-aus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="t-an" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg></button><button class="tmr" id="sperre-tmr" aria-label="Bildschirm-Timer: antippen zum Aktivieren, wischen zum Ändern" aria-pressed="false"><span class="rad" aria-hidden="true"><i data-k="-2"></i><i data-k="-1"></i><i data-k="0"></i><i data-k="1"></i><i data-k="2"></i></span><b id="tmr-z">5</b><span class="mn"> MIN</span></button></div><div class="maeander" id="sperre-dach"></div><p class="st">To Dos</p><div class="maeander"></div>
   <button class="auf" id="sperre-auf"><span class="symb"><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h16M13.5 5.5 20 12l-6.5 6.5"/></svg><svg class="kr" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="3.05" stroke-linecap="round" stroke-linejoin="round"><path d="M51 157.55A78 78 0 1 1 168 90M159 81.5l9 9.5 9-9.5"/></svg><svg class="fid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/><path d="M8.5 9v1.2M15.5 9v1.2M12 9v4.2h-1M9 16.2c1.8 1.3 4.2 1.3 6 0"/></svg></span><span id="sperre-txt">Tippen zum Entsperren</span></button>
-  <p class="sv">–&nbsp;&nbsp;Version <span class="app-v">1.24.6</span>&nbsp;&nbsp;–</p>
+  <p class="sv">–&nbsp;&nbsp;Version <span class="app-v">1.24.7</span>&nbsp;&nbsp;–</p>
   <p class="sf" id="sperre-f"></p></figure>
 </div>
 
@@ -609,10 +609,10 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
 const KEY='todos.daten.v1';
 const WANN=[['heute','Heute'],['morgen','Morgen'],['woche','Diese Woche'],['irgendwann','Irgendwann']];
 const wannListe=()=>[...WANN,...(S.listen||[]).map(l=>[l.id,l.name])];
-const THEMEN=['Allgemein','Habits','Studium','KSB','Produktivität','Sport','Schule','Finanzen','Persönlichkeitsprofil','Fahrzeuge'];
+const THEMEN=['Allgemein','Habits','Studium','KSB','Produktivität','Sport','Schule','Finanzen','Persönlichkeitsprofil','Fahrzeuge','Gitarre'];
 const TKURZ={'Persönlichkeitsprofil':'Persönlichkeit'};
 const PRIO=[['ess','Essenziell'],['opt','Falls Zeit und Lust']];
-const FARBE={'Allgemein':'#8e8e93','Habits':'#ff9500','Studium':'#5856d6','KSB':'#34c759','Produktivität':'#30b0c7','Sport':'#ff3b30','Schule':'#ffcc00','Finanzen':'#007aff','Persönlichkeitsprofil':'#af52de','Fahrzeuge':'#a2845e'};
+const FARBE={'Allgemein':'#8e8e93','Habits':'#ff9500','Studium':'#5856d6','KSB':'#34c759','Produktivität':'#30b0c7','Sport':'#ff3b30','Schule':'#ffcc00','Finanzen':'#007aff','Persönlichkeitsprofil':'#af52de','Fahrzeuge':'#a2845e','Gitarre':'#ff2d55'};
 const fp=t=>'<span class="fp" style="background:'+(FARBE[t]||'#8e8e93')+'" title="'+esc(t)+'" aria-label="Thema '+esc(t)+'"></span>';
 const PKURZ={ess:'Essenziell',opt:'Falls Zeit'};
 const MONATE=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];

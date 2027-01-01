@@ -1,7 +1,7 @@
 /* To Dos – Service Worker: macht die App offline nutzbar.
    Bei jeder Änderung an Dateien VERSION erhöhen, damit das Update ankommt.
    Deine To-dos liegen im localStorage und sind davon nicht betroffen. */
-const VERSION = 'todos-v1.24.6';
+const VERSION = 'todos-v1.24.7';
 const DATEIEN = [
   './',
   './index.html',
