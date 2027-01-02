@@ -283,6 +283,19 @@ h2{font-size:22px;margin:0 4px 10px}
 .hsek.zu>h2,.hsek.zu>div>h2{opacity:.55}
 .hsek.zu .kt{margin-bottom:0}
 .hsek.zu{margin-bottom:14px}
+.titelzeile{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rhsw{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);flex:none}
+.rk{position:relative;border-radius:16px;padding:12px 14px;margin-bottom:12px;background:#1c1c1e;color:#f5f5f7}
+.rk.hell{background:#fff;color:#111}
+.rk .rkt{display:flex;align-items:baseline;gap:10px;font-size:15px;font-weight:600;margin-bottom:8px;padding-right:30px;min-height:20px}
+.rk .rkt small{font-weight:500;font-size:13px;opacity:.65;display:inline-flex;align-items:center;gap:5px}
+.rk .rkt small i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.rk .rkt button.rz{margin-left:auto;font:inherit;font-size:13px;font-weight:500;color:var(--gold);background:none;border:0;padding:0}
+.rk svg.rb{display:block;width:100%;height:auto;overflow:visible}
+.rk .rcam{position:absolute;right:6px;top:6px;width:36px;height:36px;display:grid;place-items:center;background:none;border:0;color:inherit;opacity:.5}
+.rk .rcam svg{width:20px;height:20px}
+.rk [data-v],.rk [data-k]{cursor:pointer}
+#v-rating .hsek>h2{margin:18px 2px 10px}
 .arch .rc{min-height:46px}
 .arch .zr{color:var(--blue);font-size:15px;flex:none;min-height:40px;padding:0 4px}
 /* Habits */
@@ -421,7 +434,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
       </div>
   </div>
   <header>
-    <h1 id="titel">To Dos</h1>
+    <div class="titelzeile"><h1 id="titel">To Dos</h1><label class="rhsw" id="r-hellsw" hidden><span>Kästen hell</span><input type="checkbox" class="sw" id="r-hell"></label></div>
     <p class="zitat" id="zitat"></p>
     <div class="maeander"></div>
   </header>
@@ -445,15 +458,10 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
       <textarea id="tag-pos" rows="3" placeholder="Was war schön an diesem Tag?"></textarea>
       <div class="lab">Habits</div>
       <div class="hchips" id="tag-hab"></div>
-      <div class="lab">Day Rating</div>
-      <div class="rate" id="rate"><span class="wert" id="rate-wert"></span><input type="range" id="tag-rate" min="0" max="6" step="0.1" aria-label="Tagesbewertung von 0 bis 6"></div>
-      <div class="ticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
       <button class="btn" id="tag-ok" style="margin-top:18px"></button>
       <p class="hinweis" id="tag-ok-h" hidden>Spätere Änderungen an diesem Tag werden direkt gespeichert.</p>
       </div>
     </div>
-    <div class="hsek" data-hk="chart"><h2><button class="hkopf" data-hk-btn="chart">Day Rating im Monat<span class="hchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button></h2>
-    <div class="karte hinhalt"><svg id="chart" role="img" aria-label="Verlauf der Tagesbewertung"></svg></div></div>
     <div class="hsek" data-hk="monat"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2><button class="hkopf" data-hk-btn="monat">Monatsübersicht<span class="hchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button></h2><button class="lk" id="hab-edit">Habits bearbeiten</button></div>
     <div class="hinhalt"><div class="tabw"><table class="hg" id="hgrid"></table></div>
     <div class="anders"><label for="tag-wahl">Anderen Tag öffnen, auch in der Zukunft</label><input type="date" id="tag-wahl"></div></div></div>
@@ -461,6 +469,11 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
     <div class="karte hinhalt"><div class="gew" id="gew"></div></div></div>
   </section>
 
+  <section id="v-rating" hidden>
+    <div id="r-oben"></div>
+    <div class="hsek" data-hk="rmon"><h2><button class="hkopf" data-hk-btn="rmon">Monate<span class="hchev" aria-hidden="true" style="color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button></h2><div class="hinhalt" id="r-mon"></div></div>
+    <div id="r-archiv"></div>
+  </section>
   <section id="v-stat" hidden>
     <h2>Essenzielle Heute-To-dos</h2>
     <div class="karte quote" id="quote"></div>
@@ -478,6 +491,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
 <nav class="tabs">
   <button data-v="todo" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6.5l1.5 1.5L8 5.5M4 12.5l1.5 1.5L8 11.5M4 18.5l1.5 1.5L8 17.5M11 7h9M11 13h9M11 19h9"/></svg>To Dos</button>
   <button data-v="habits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8 14.5l2 2 4-4"/></svg>Habits</button>
+  <button data-v="rating"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="4" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="4" rx="1.5"/><rect x="4" y="10" width="6.5" height="4" rx="1.5"/><rect x="13.5" y="10" width="6.5" height="4" rx="1.5"/><rect x="4" y="16" width="6.5" height="4" rx="1.5"/><rect x="13.5" y="16" width="6.5" height="4" rx="1.5"/></svg>Rating</button>
   <button data-v="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/></svg>Statistik</button>
 </nav>
 
@@ -519,6 +533,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
   </div>
   <div class="gruppe ico">
     <label for="set-habits"><span class="lb"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8.5 14.5l2 2 4-4"/></svg></i>Habits-Reiter</span><input type="checkbox" class="sw" id="set-habits"></label>
+    <label for="set-rating"><span class="lb"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="4" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="4" rx="1.5"/><rect x="4" y="10" width="6.5" height="4" rx="1.5"/><rect x="13.5" y="10" width="6.5" height="4" rx="1.5"/><rect x="4" y="16" width="6.5" height="4" rx="1.5"/><rect x="13.5" y="16" width="6.5" height="4" rx="1.5"/></svg></i>Rating-Reiter</span><input type="checkbox" class="sw" id="set-rating"></label>
   </div>
   <div class="gruppe ico">
     <div id="set-teilen" role="button" tabindex="0"><span class="lb"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m20 15-4.5-4.5L7 19"/></svg></i>Heute als Bild teilen</span><span class="hd" id="set-hd" role="switch" aria-label="Bild dunkel"><svg class="so" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><i class="hdb"><i></i></i><svg class="mo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><span class="teil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16"/><path d="M12 14V2.5M8.5 6L12 2.5 15.5 6"/></svg></span></div>
@@ -550,7 +565,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
     <button id="set-weg" class="rotx"><span id="set-weg-t">Alles löschen</span></button>
   </div>
   <p class="hinweis" style="margin:-14px 4px 22px;text-align:left">Deine Daten liegen nur auf diesem Gerät. Beide Backups enthalten Daten und App. Einmal pro Woche erinnert dich die App, beide herunterzuladen.</p>
-  <p class="hinweis" style="margin:0 4px 10px">To Dos · Version <span class="app-v">1.27.0</span> · Änderung Nr. <span class="app-nr">128</span></p>
+  <p class="hinweis" style="margin:0 4px 10px">To Dos · Version <span class="app-v">1.28.0</span> · Änderung Nr. <span class="app-nr">129</span></p>
 </div>
 
 <div class="sheet" id="s-liste" role="dialog" aria-label="Eigene Liste">
@@ -594,7 +609,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
   <canvas id="wasser" aria-hidden="true"></canvas>
   <figure><div class="tonreihe"><button class="ton" id="sperre-ton" aria-label="Regengeräusch einschalten" aria-pressed="false"><svg class="t-aus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="t-an" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg></button><button class="tmr" id="sperre-tmr" aria-label="Bildschirm-Timer: antippen zum Aktivieren, wischen zum Ändern" aria-pressed="false"><span class="rad" aria-hidden="true"><i data-k="-2"></i><i data-k="-1"></i><i data-k="0"></i><i data-k="1"></i><i data-k="2"></i></span><b id="tmr-z">5</b><span class="mn"> MIN</span></button></div><div class="maeander" id="sperre-dach"></div><p class="st">To Dos</p><div class="maeander"></div>
   <button class="auf" id="sperre-auf"><span class="symb"><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h16M13.5 5.5 20 12l-6.5 6.5"/></svg><svg class="kr" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="3.05" stroke-linecap="round" stroke-linejoin="round"><path d="M51 157.55A78 78 0 1 1 168 90M159 81.5l9 9.5 9-9.5"/></svg><svg class="fid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/><path d="M8.5 9v1.2M15.5 9v1.2M12 9v4.2h-1M9 16.2c1.8 1.3 4.2 1.3 6 0"/></svg></span><span id="sperre-txt">Tippen zum Entsperren</span></button>
-  <p class="sv">–&nbsp;&nbsp;Version <span class="app-v">1.27.0</span>&nbsp;&nbsp;–</p>
+  <p class="sv">–&nbsp;&nbsp;Version <span class="app-v">1.28.0</span>&nbsp;&nbsp;–</p>
   <p class="sf" id="sperre-f"></p></figure>
 </div>
 
@@ -1152,6 +1167,7 @@ function renderSetListen(){if(!$('set-listen'))return; // Bereich in den Einstel
   $('set-neuliste').onclick=()=>{$('liste-name').value='';sheet('s-liste');setTimeout(()=>$('liste-name').focus(),60)};
 }
 $('set-habits').onchange=e=>{S.ohneHabits=!e.target.checked;save();habitsReiter()};
+$('set-rating').onchange=e=>{S.ohneRating=!e.target.checked;save();habitsReiter()};
 $('anst-k').onclick=()=>{S.hzu=S.hzu||{};S.hzu.anst=!S.hzu.anst;save();renderAnst()};
 if($('set-listen'))$('set-listen').addEventListener('input',e=>{const id=e.target.dataset.ln;if(!id)return;const x=S.listen.find(y=>y.id===id);if(x){x.name=e.target.value;save()}});
 function listeLoeschen(id){
@@ -1963,14 +1979,12 @@ function renderHabits(){
   $('tag-heute').hidden=dk===t;
   if(document.activeElement!==$('tag-pos'))$('tag-pos').value=T.pos||'';
   $('tag-hab').innerHTML=habNamen(M).map((n,i)=>'<button class="hc'+(T.h[i]?' on':'')+'" data-h="'+i+'" aria-pressed="'+!!T.h[i]+'">'+(T.h[i]?CHECK:'')+esc(n)+'</button>').join('');
-  rateZeigen(T.r);
   const namen=habNamen(M);
-  let g='<thead><tr><th class="tg"></th>'+namen.map(n=>'<th><span>'+esc(n)+'</span></th>').join('')+'<th class="rt" style="text-align:left;padding-left:4px">Rating</th></tr></thead><tbody>';
+  let g='<thead><tr><th class="tg"></th>'+namen.map(n=>'<th><span>'+esc(n)+'</span></th>').join('')+'</tr></thead><tbody>';
   for(let d=1;d<=N;d++){
     const k=hMonat+'-'+pad(d),X=drin(M.tage[d],k,t)?M.tage[d]:null,wg=WIEGETAGE.includes(d),zk=k>t;
     g+='<tr class="'+(k===t?'heute ':'')+(d===hTag?'sel ':'')+(zk?'zuk':'')+'" data-d="'+d+'"'+(zk?' data-zuk="1"':'')+'><td class="tg"><span class="'+(wg?'wg':'')+'">'+d+'</span></td>'+
-      namen.map((n,i)=>'<td><button class="hk'+(X&&X.h[i]?' on':'')+'" data-d="'+d+'" data-i="'+i+'" aria-label="'+esc(n)+' am '+d+'."'+(zk?' disabled':'')+'>'+(X&&X.h[i]?CHECK:'')+'</button></td>').join('')+
-      '<td class="rt"><div class="rb">'+(X&&X.r!=null?'<i style="width:'+(X.r/6*70)+'%"></i><small>'+String(X.r.toFixed(1)).replace('.',',')+'</small>':(k===t?'<span class="offen">offen</span>':''))+'</div></td></tr>';
+      namen.map((n,i)=>'<td><button class="hk'+(X&&X.h[i]?' on':'')+'" data-d="'+d+'" data-i="'+i+'" aria-label="'+esc(n)+' am '+d+'."'+(zk?' disabled':'')+'>'+(X&&X.h[i]?CHECK:'')+'</button></td>').join('')+'</tr>';
   }
   $('hgrid').innerHTML=g+'</tbody>';
   $('gew').innerHTML=['W1','W2','W3','W4'].map((w,i)=>'<label>'+w+' · '+WIEGETAGE[i]+'.<input id="gew'+i+'" inputmode="decimal" placeholder="kg" value="'+esc(M.gew[i]||'')+'"></label>').join('');
@@ -1985,11 +1999,89 @@ function rateZeigen(r){
   w.style.left='calc('+p+'% + '+(14-p*.28)+'px)';
   $('rate').classList.toggle('leer',leer);
 }
-$('tag-rate').addEventListener('input',e=>{const r=Math.round(+e.target.value*10)/10;tagDaten().r=r;rateZeigen(r)});
-$('tag-rate').addEventListener('change',()=>{save();renderHabits()});
+if($('tag-rate'))$('tag-rate').addEventListener('input',e=>{const r=Math.round(+e.target.value*10)/10;tagDaten().r=r;rateZeigen(r)});
+if($('tag-rate'))$('tag-rate').addEventListener('change',()=>{save();renderHabits()});
 let posT;$('tag-pos').addEventListener('input',e=>{tagDaten().pos=e.target.value;clearTimeout(posT);posT=setTimeout(()=>{save();renderHabits()},600)});
+
+/* ---------- Day Rating ----------
+   Bewertung je Tag 1–10 in S.rating ('JJJJ-MM-TT' → Zahl). Alte Bewertungen aus den Habits (0–6) werden einmalig übernommen. */
+const RF=['#a83c38','#c64a3b','#d9653f','#e8874c','#f1b463','#eddc8c','#bcd88d','#86bd7c','#6fa99f','#6f98d6'];
+const RMON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+let rSel=null; // nachträglich gewählter Tag (null = heute)
+function ratingDaten(){if(!S.rating)S.rating={};
+  if(!S.ratingMig){const H=S.habits&&S.habits.monate||{};for(const mk in H){const T=H[mk].tage||{};for(const d in T){const x=T[d];if(x&&x.r!=null){const k=mk+'-'+pad(+d);if(S.rating[k]==null)S.rating[k]=Math.max(1,Math.min(10,Math.round(x.r/6*10)))}}}S.ratingMig=1;save()}
+  return S.rating}
+function rFarben(){return S.rHell?{card:'#ffffff',ink:'#111111',sub:'#8a8a8e',leer:'#ecebe7'}:{card:'#1c1c1e',ink:'#f5f5f7',sub:'#98989d',leer:'#2c2c2e'}}
+const RFONT='-apple-system,system-ui,Helvetica,sans-serif';
+function rSvgHeute(th,wert){const W=340,g=5,w=(W-9*g)/10;let h='';
+  RF.forEach((c,i)=>{const x=i*(w+g),on=wert===i+1;
+    if(on)h+='<rect x="'+(x-2.5)+'" y="-2.5" width="'+(w+5)+'" height="35" rx="9" fill="none" stroke="'+th.ink+'" stroke-width="2.2"/>';
+    h+='<rect data-v="'+(i+1)+'" x="'+x+'" y="0" width="'+w+'" height="30" rx="7" fill="'+c+'"/>';
+    h+='<text data-v="'+(i+1)+'" x="'+(x+w/2)+'" y="48" text-anchor="middle" font-size="11" font-weight="'+(on?700:400)+'" fill="'+(on?th.ink:th.sub)+'">'+(i+1)+'</text>'});
+  return{W,H:54,h}}
+function rSvgJahr(th,J,auswahl){const R=ratingDaten(),W=340,L=16,gx=5,cw=(W-L-11*gx)/12,rh=9,py=11.6,t=heute();let h='';
+  'JFMAMJJASOND'.split('').forEach((m,i)=>h+='<text x="'+(L+i*(cw+gx)+cw/2)+'" y="10" text-anchor="middle" font-size="11" font-weight="600" fill="'+th.sub+'">'+m+'</text>');
+  for(let d=1;d<=31;d++){const y=18+(d-1)*py;if(d%5===1||d===31)h+='<text x="'+(L-4)+'" y="'+(y+8)+'" text-anchor="end" font-size="8.5" fill="'+th.sub+'">'+d+'</text>';
+    for(let m=0;m<12;m++){if(d>new Date(J,m+1,0).getDate())continue;const k=J+'-'+pad(m+1)+'-'+pad(d),v=R[k],x=L+m*(cw+gx),zk=k>t;
+      if(k===t||k===auswahl)h+='<rect x="'+(x-1.8)+'" y="'+(y-1.8)+'" width="'+(cw+3.6)+'" height="'+(rh+3.6)+'" rx="5" fill="none" stroke="'+(k===auswahl&&k!==t?th.ink:'#c8a96b')+'" stroke-width="1.8"/>';
+      h+='<rect'+(zk?'':' data-k="'+k+'"')+' x="'+x+'" y="'+y+'" width="'+cw+'" height="'+rh+'" rx="3.5" fill="'+(v?RF[v-1]:th.leer)+'"'+(zk?' opacity=".45"':'')+'/>'}}
+  return{W,H:18+31*py,h}}
+function rMonatWerte(J,m){const R=ratingDaten(),n=new Date(J,m+1,0).getDate(),v=[];for(let d=1;d<=n;d++)v.push(R[J+'-'+pad(m+1)+'-'+pad(d)]||null);return v}
+function rSchnitt(v){const a=v.filter(Boolean);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null}
+function rSvgMonat(th,J,m){const v=rMonatWerte(J,m),n=v.length,W=340,H=190,L=36,Rr=8,T=8,yB=150,x=d=>L+(d-1)/(n-1)*(W-L-Rr),y=w=>T+(10-w)/9*(yB-T),id='rg'+J+m;let h='',defs='';
+  for(let k=1;k<=10;k++){h+='<text x="'+(L-17)+'" y="'+(y(k)+3.5)+'" text-anchor="end" font-size="9.5" fill="'+th.sub+'">'+k+'</text><rect x="'+(L-13)+'" y="'+(y(k)-4)+'" width="8" height="8" rx="2" fill="'+RF[k-1]+'"/>'}
+  h+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+(yB+6)+'" y2="'+(yB+6)+'" stroke="'+th.sub+'" stroke-width="1" opacity=".6"/>';
+  for(const d of [1,5,10,15,20,25,30])if(d<=n)h+='<line x1="'+x(d)+'" x2="'+x(d)+'" y1="'+(yB+6)+'" y2="'+(yB+12)+'" stroke="'+th.sub+'" stroke-width="1" opacity=".8"/><text x="'+x(d)+'" y="'+(yB+26)+'" text-anchor="middle" font-size="9.5" fill="'+th.sub+'">'+d+'</text>';
+  const av=rSchnitt(v);
+  if(av!=null)h+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+y(av)+'" y2="'+y(av)+'" stroke="'+th.sub+'" stroke-dasharray="3 3" stroke-width="1"/>';
+  for(let d=1;d<n;d++){const a=v[d-1],b=v[d];if(!a||!b)continue;defs+='<linearGradient id="'+id+'_'+d+'" gradientUnits="userSpaceOnUse" x1="'+x(d)+'" y1="'+y(a)+'" x2="'+x(d+1)+'" y2="'+y(b)+'"><stop offset="0" stop-color="'+RF[a-1]+'"/><stop offset="1" stop-color="'+RF[b-1]+'"/></linearGradient>';
+    h+='<line x1="'+x(d)+'" y1="'+y(a)+'" x2="'+(x(d+1)+.01)+'" y2="'+y(b)+'" stroke="url(#'+id+'_'+d+')" stroke-width="2.6" stroke-linecap="round"/>'}
+  v.forEach((w,i)=>{if(w)h+='<circle cx="'+x(i+1)+'" cy="'+y(w)+'" r="2.4" fill="'+RF[w-1]+'"/>'});
+  if(av==null)h+='<text x="'+((L+W)/2)+'" y="'+(yB/2+4)+'" text-anchor="middle" font-size="13" fill="'+th.sub+'">Noch keine Bewertungen</text>';
+  return{W,H,h:(defs?'<defs>'+defs+'</defs>':'')+h}}
+function rSvg(b){return'<svg class="rb" viewBox="0 0 '+b.W+' '+b.H+'" font-family="'+RFONT+'">'+b.h+'</svg>'}
+const RCAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>';
+function rTitelMonat(J,m){const av=rSchnitt(rMonatWerte(J,m));return{t:RMON[m]+' '+J,av}}
+function rKarte(cls,titelHTML,body,cam){return'<div class="rk'+(S.rHell?' hell':'')+'">'+'<div class="rkt">'+titelHTML+'</div>'+rSvg(body)+'<button class="rcam" data-cam="'+cam+'" aria-label="Bild von diesem Kasten speichern">'+RCAM+'</button></div>'}
+function rAvHTML(av){return av==null?'':'<small><i style="background:'+RF[Math.max(1,Math.min(10,Math.round(av)))-1]+'"></i>Ø '+av.toFixed(1).replace('.',',')+'</small>'}
+function rHeuteTitel(){const t=heute(),k=rSel||t,d=vonKey(k),z=n=>String(n).padStart(2,'0');
+  return k===t?'Heute · '+TAGE[d.getDay()]+', '+z(d.getDate())+'.'+z(d.getMonth()+1)+'.':TAGE[d.getDay()]+', '+z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()+' · nachträglich'}
+function renderRating(){const R=ratingDaten(),th=rFarben(),t=heute(),J=+t.slice(0,4),mNow=+t.slice(5,7)-1;if(rSel&&rSel>=t)rSel=null;const k=rSel||t;
+  $('r-hell').checked=!!S.rHell;
+  $('r-oben').innerHTML=rKarte('',rHeuteTitel()+(rSel?'<button class="rz" data-act="heute">Heute</button>':''),rSvgHeute(th,R[k]||null),'heute')+
+    rKarte('',String(J),rSvgJahr(th,J,rSel),'jahr:'+J);
+  let mh='';for(let m=0;m<=mNow;m++){const x=rTitelMonat(J,m);mh+=rKarte('',x.t+rAvHTML(x.av),rSvgMonat(th,J,m),'mon:'+J+':'+m)}
+  $('r-mon').innerHTML=mh;
+  // Archiv: frühere Jahre mit Bewertungen, je ein Ordner zum Auf- und Zuklappen
+  const jahre=[...new Set(Object.keys(R).map(x=>+x.slice(0,4)))].filter(y=>y<J).sort((a,b)=>b-a);S.hzu=S.hzu||{};
+  $('r-archiv').innerHTML=jahre.map(y=>{if(S.hzu['rj'+y]===undefined)S.hzu['rj'+y]=true;let inh=rKarte('',String(y),rSvgJahr(th,y,null),'jahr:'+y);
+    for(let m=0;m<12;m++){const x=rTitelMonat(y,m);if(x.av!=null)inh+=rKarte('',x.t+rAvHTML(x.av),rSvgMonat(th,y,m),'mon:'+y+':'+m)}
+    return'<div class="hsek" data-hk="rj'+y+'"><h2><button class="hkopf" data-hk-btn="rj'+y+'">📁 '+y+'<span class="hchev" aria-hidden="true" style="color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button></h2><div class="hinhalt">'+inh+'</div></div>'}).join('');
+  hzuZeigen()}
+$('r-hell').onchange=e=>{S.rHell=e.target.checked;save();renderRating()};
+$('v-rating').addEventListener('click',e=>{const t=e.target;
+  const c=t.closest('[data-cam]');if(c){rBild(c.dataset.cam);return}
+  const a=t.closest('[data-act]');if(a){rSel=null;renderRating();return}
+  const v=t.closest('[data-v]');if(v){const R=ratingDaten(),k=rSel||heute(),w=+v.getAttribute('data-v');if(R[k]===w)delete R[k];else R[k]=w;save();renderRating();return}
+  const d=t.closest('[data-k]');if(d){const k=d.getAttribute('data-k');rSel=k===heute()?null:k;renderRating();window.scrollTo({top:0,behavior:'smooth'})}});
+/* Bild von genau einem Kasten (im gewählten Hell/Dunkel), zum Teilen oder Speichern */
+async function rBild(was){const th=rFarben(),p=was.split(':');let titel,body,av=null,name;
+  if(p[0]==='heute'){titel=rHeuteTitel();body=rSvgHeute(th,ratingDaten()[rSel||heute()]||null);name='Day Rating '+(rSel||heute())}
+  else if(p[0]==='jahr'){titel=p[1];body=rSvgJahr(th,+p[1],null);name='Day Rating '+p[1]}
+  else{const J=+p[1],m=+p[2],x=rTitelMonat(J,m);titel=x.t;av=x.av;body=rSvgMonat(th,J,m);name='Day Rating '+x.t}
+  const P=16,TH=34,W=body.W+2*P,H=TH+body.H+P,e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  let kopf='<text x="'+P+'" y="26" font-size="15" font-weight="600" fill="'+th.ink+'">'+e(titel)+'</text>';
+  if(av!=null){const tw=titel.length*8.2+P+10;kopf+='<rect x="'+tw+'" y="15" width="12" height="12" rx="3" fill="'+RF[Math.max(1,Math.min(10,Math.round(av)))-1]+'"/><text x="'+(tw+17)+'" y="26" font-size="13" fill="'+th.sub+'">Ø '+av.toFixed(1).replace('.',',')+'</text>'}
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" font-family="'+RFONT+'"><rect width="'+W+'" height="'+H+'" rx="16" fill="'+th.card+'"/>'+kopf+'<svg x="'+P+'" y="'+TH+'" width="'+body.W+'" height="'+body.H+'" viewBox="0 0 '+body.W+' '+body.H+'" overflow="visible">'+body.h+'</svg></svg>';
+  try{const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();
+    const f=3,cv=document.createElement('canvas');cv.width=W*f;cv.height=H*f;const x=cv.getContext('2d');x.scale(f,f);x.drawImage(img,0,0,W,H);
+    const blob=await new Promise(ok=>cv.toBlob(ok,'image/png')),file=new File([blob],name+'.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]});
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+  }catch(err){if(!err||err.name!=='AbortError')toast('Bild konnte nicht erstellt werden')}}
+
 function hzuZeigen(){S.hzu=S.hzu||{};document.querySelectorAll('.hsek').forEach(el=>el.classList.toggle('zu',!!S.hzu[el.dataset.hk]))}
-['v-habits','v-stat'].forEach(v=>$(v).addEventListener('click',e=>{const b=e.target.closest('[data-hk-btn]');if(!b)return;S.hzu=S.hzu||{};const k=b.dataset.hkBtn;S.hzu[k]=!S.hzu[k];save();hzuZeigen();if(!S.hzu[k]&&k==='chart')zeichnen()}));
+['v-habits','v-stat','v-rating'].forEach(v=>$(v).addEventListener('click',e=>{const b=e.target.closest('[data-hk-btn]');if(!b)return;S.hzu=S.hzu||{};const k=b.dataset.hkBtn;S.hzu[k]=!S.hzu[k];save();hzuZeigen();if(!S.hzu[k]&&k==='chart')zeichnen()}));
 $('tag-hab').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const T=tagDaten();T.h[+b.dataset.h]=T.h[+b.dataset.h]?0:1;save();renderHabits()};
 $('hgrid').onclick=e=>{
   const b=e.target.closest('.hk');
@@ -2015,7 +2107,7 @@ $('hab-edit').onclick=()=>{
 $('s-hab').addEventListener('input',e=>{const t=e.target;if(t.dataset.fest)S.habits.fest[+t.dataset.fest]=t.value;if(t.dataset.var)monat(hMonat).variabel[+t.dataset.var]=t.value;save()});
 const svgC=$('chart');
 function zeichnen(){
-  if($('v-habits').hidden)return;
+  if(!svgC||$('v-habits').hidden)return;
   const W=svgC.clientWidth,H=170,M=monat(hMonat),N=tageImMonat(hMonat),l=34,r=10,o=10,u=24;
   const x=d=>l+(d-1)/(N-1)*(W-l-r),y=v=>o+(6-v)/6*(H-o-u);
   let s='';
@@ -2027,7 +2119,7 @@ function zeichnen(){
   if(!pts.length)s+='<text x="'+(W/2)+'" y="'+(H/2)+'" text-anchor="middle" font-size="14" fill="var(--sub)">Noch keine Bewertungen</text>';
   svgC.setAttribute('viewBox','0 0 '+W+' '+H);svgC.innerHTML=s;
 }
-const ro=new ResizeObserver(zeichnen);ro.observe(svgC);
+const ro=new ResizeObserver(zeichnen);if(svgC)ro.observe(svgC);
 
 /* ---------- Ruhe ---------- */
 if($('b-ruhe'))$('b-ruhe').onclick=()=>{const r=$('ruhe');r.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.add('an')))};
@@ -2035,13 +2127,13 @@ $('ruhe').onclick=()=>{const r=$('ruhe');r.classList.remove('an');setTimeout(()=
 
 /* ---------- Ansichten ---------- */
 let ansicht='todo';
-function habitsReiter(){const an=!S.ohneHabits;document.querySelector('nav.tabs [data-v="habits"]').hidden=!an;$('set-habits').checked=an;if(!an&&ansicht==='habits')zeigen('todo')}
+function habitsReiter(){{const ra=!S.ohneRating;document.querySelector('nav.tabs [data-v="rating"]').hidden=!ra;$('set-rating').checked=ra;if(!ra&&ansicht==='rating')zeigen('todo')}const an=!S.ohneHabits;document.querySelector('nav.tabs [data-v="habits"]').hidden=!an;$('set-habits').checked=an;if(!an&&ansicht==='habits')zeigen('todo')}
 function zeigen(v){
-  if(v==='habits'&&S.ohneHabits)v='todo';
+  if(v==='habits'&&S.ohneHabits)v='todo';if(v==='rating'&&S.ohneRating)v='todo';
   ansicht=v;
   document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  $('v-todo').hidden=v!=='todo';$('v-habits').hidden=v!=='habits';$('v-stat').hidden=v!=='stat';
-  $('titel').textContent={todo:'To Dos',habits:'Habits',stat:'Statistik'}[v];
+  $('v-todo').hidden=v!=='todo';$('v-habits').hidden=v!=='habits';$('v-stat').hidden=v!=='stat';$('v-rating').hidden=v!=='rating';$('r-hellsw').hidden=v!=='rating';
+  $('titel').textContent={todo:'To Dos',habits:'Habits',stat:'Statistik',rating:'Day Rating'}[v];
   $('zitat').hidden=v!=='todo';$('fab').hidden=v!=='todo';
   alles();scrollTo(0,0);
 }
@@ -2051,6 +2143,7 @@ function alles(){
   $('zitat').textContent=S.zitat;
   if(ansicht==='todo')renderListen()
   else if(ansicht==='habits')renderHabits();
+  else if(ansicht==='rating')renderRating();
   else renderStat();
 }
 function pruefen(){if(wocheTimer()){alles();if(offen===$('s-set'))renderAnst()}if(wechsel()){const t=heute();if(hMonat&&!t.startsWith(hMonat)){hMonat=t.slice(0,7)}hTag=+t.slice(8);alles()}}
