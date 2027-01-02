@@ -569,7 +569,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
     <button id="set-weg" class="rotx"><span id="set-weg-t">Alles löschen</span></button>
   </div>
   <p class="hinweis" style="margin:-14px 4px 22px;text-align:left">Deine Daten liegen nur auf diesem Gerät. Beide Backups enthalten Daten und App. Einmal pro Woche erinnert dich die App, beide herunterzuladen.</p>
-  <p class="hinweis" style="margin:0 4px 10px">To Dos · Version <span class="app-v">1.28.3</span> · Änderung Nr. <span class="app-nr">132</span></p>
+  <p class="hinweis" style="margin:0 4px 10px">To Dos · Version <span class="app-v">1.28.4</span> · Änderung Nr. <span class="app-nr">133</span></p>
 </div>
 
 <div class="sheet" id="s-liste" role="dialog" aria-label="Eigene Liste">
@@ -613,7 +613,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
   <canvas id="wasser" aria-hidden="true"></canvas>
   <figure><div class="tonreihe"><button class="ton" id="sperre-ton" aria-label="Regengeräusch einschalten" aria-pressed="false"><svg class="t-aus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="t-an" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg></button><button class="tmr" id="sperre-tmr" aria-label="Bildschirm-Timer: antippen zum Aktivieren, wischen zum Ändern" aria-pressed="false"><span class="rad" aria-hidden="true"><i data-k="-2"></i><i data-k="-1"></i><i data-k="0"></i><i data-k="1"></i><i data-k="2"></i></span><b id="tmr-z">5</b><span class="mn"> MIN</span></button></div><div class="maeander" id="sperre-dach"></div><p class="st">To Dos</p><div class="maeander"></div>
   <button class="auf" id="sperre-auf"><span class="symb"><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h16M13.5 5.5 20 12l-6.5 6.5"/></svg><svg class="kr" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="3.05" stroke-linecap="round" stroke-linejoin="round"><path d="M51 157.55A78 78 0 1 1 168 90M159 81.5l9 9.5 9-9.5"/></svg><svg class="fid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/><path d="M8.5 9v1.2M15.5 9v1.2M12 9v4.2h-1M9 16.2c1.8 1.3 4.2 1.3 6 0"/></svg></span><span id="sperre-txt">Tippen zum Entsperren</span></button>
-  <p class="sv">–&nbsp;&nbsp;Version <span class="app-v">1.28.3</span>&nbsp;&nbsp;–</p>
+  <p class="sv">–&nbsp;&nbsp;Version <span class="app-v">1.28.4</span>&nbsp;&nbsp;–</p>
   <p class="sf" id="sperre-f"></p></figure>
 </div>
 
@@ -2014,6 +2014,7 @@ const RMON=['Januar','Februar','März','April','Mai','Juni','Juli','August','Sep
 let rSel=null; // nachträglich gewählter Tag (null = heute)
 function ratingDaten(){if(!S.rating)S.rating={};
   if(!S.ratingMig){const H=S.habits&&S.habits.monate||{};for(const mk in H){const T=H[mk].tage||{};for(const d in T){const x=T[d];if(x&&x.r!=null){const k=mk+'-'+pad(+d);if(S.rating[k]==null)S.rating[k]=Math.max(1,Math.min(10,Math.round(x.r/6*10)))}}}S.ratingMig=1;save()}
+  if(!S.rWeg2026){for(const k in S.rating)if(k.startsWith('2026-'))delete S.rating[k];S.rWeg2026=1;save()} // 2026 gab es noch kein Day Rating: einmalig entfernt
   return S.rating}
 function rFarben(){return S.rHell?{card:'#ffffff',ink:'#111111',sub:'#8a8a8e',leer:'#ecebe7'}:{card:'#1c1c1e',ink:'#f5f5f7',sub:'#98989d',leer:'#2c2c2e'}}
 const RFONT='-apple-system,system-ui,Helvetica,sans-serif';
@@ -2025,7 +2026,7 @@ function rSvgHeute(th,wert){const W=340,g=5,w=(W-9*g)/10;let h='';
   return{W,H:54,h}}
 function rSvgJahr(th,J,auswahl){const R=ratingDaten(),W=340,L=16,gx=5,cw=(W-L-11*gx)/12,rh=9,py=11.6,t=heute();let h='';
   'JFMAMJJASOND'.split('').forEach((m,i)=>h+='<text x="'+(L+i*(cw+gx)+cw/2)+'" y="10" text-anchor="middle" font-size="11" font-weight="600" fill="'+th.sub+'">'+m+'</text>');
-  for(let d=1;d<=31;d++){const y=18+(d-1)*py;if(d%5===1||d===31)h+='<text x="'+(L-4)+'" y="'+(y+8)+'" text-anchor="end" font-size="8.5" fill="'+th.sub+'">'+d+'</text>';
+  for(let d=1;d<=31;d++){const y=18+(d-1)*py;h+='<text x="'+(L-4)+'" y="'+(y+8)+'" text-anchor="end" font-size="8.5" fill="'+th.sub+'">'+d+'</text>';
     for(let m=0;m<12;m++){if(d>new Date(J,m+1,0).getDate())continue;const k=J+'-'+pad(m+1)+'-'+pad(d),v=R[k],x=L+m*(cw+gx),zk=k>t;
       if(k===t||k===auswahl)h+='<rect x="'+(x-1.8)+'" y="'+(y-1.8)+'" width="'+(cw+3.6)+'" height="'+(rh+3.6)+'" rx="5" fill="none" stroke="'+(k===auswahl&&k!==t?th.ink:'#c8a96b')+'" stroke-width="1.8"/>';
       h+='<rect'+(zk?'':' data-k="'+k+'"')+' x="'+x+'" y="'+y+'" width="'+cw+'" height="'+rh+'" rx="3.5" fill="'+(v?RF[v-1]:th.leer)+'"'+(zk?' opacity=".45"':'')+'/>'}}
