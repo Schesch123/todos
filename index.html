@@ -144,6 +144,13 @@ ul.list{list-style:none;margin:0;padding:0;background:var(--card);border-radius:
 #fab svg{width:26px;height:26px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;gap:8px;padding:6px 12px calc(env(safe-area-inset-bottom,0px) + 6px);background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 -.5px 0 var(--sep)}
 nav.tabs button[hidden]{display:none}
+nav.tabs{touch-action:none}
+/* Wischgeste über die Reiter: gläserne Kapsel folgt dem Finger, nur waagerecht */
+#tab-glas{position:absolute;top:6px;left:0;border-radius:18px;pointer-events:none;opacity:0;transform:translateX(0);transition:opacity .22s ease;
+  background:color-mix(in srgb,var(--ink) 9%,transparent);border:.5px solid color-mix(in srgb,var(--ink) 22%,transparent);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 35%,transparent),inset 0 -1px 2px rgba(0,0,0,.12),0 6px 18px rgba(0,0,0,.18);z-index:0}
+nav.tabs button{position:relative;z-index:1}
+#tab-glas.an{opacity:1}
 nav.tabs button{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:500;color:var(--sub);padding:4px 0;min-height:50px}
 nav.tabs svg{width:26px;height:26px}
 nav.tabs button.on{color:var(--ink)}
@@ -570,7 +577,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
     <button id="set-weg" class="rotx"><span id="set-weg-t">Alles löschen</span></button>
   </div>
   <p class="hinweis" style="margin:-14px 4px 22px;text-align:left">Deine Daten liegen nur auf diesem Gerät. Beide Backups enthalten Daten und App. Einmal pro Woche erinnert dich die App, beide herunterzuladen.</p>
-  <p class="hinweis" style="margin:0 4px 10px">To Dos · Version <span class="app-v">1.28.8</span> · Änderung Nr. <span class="app-nr">137</span></p>
+  <p class="hinweis" style="margin:0 4px 10px">To Dos · Version <span class="app-v">1.29.0</span> · Änderung Nr. <span class="app-nr">138</span></p>
 </div>
 
 <div class="sheet" id="s-liste" role="dialog" aria-label="Eigene Liste">
@@ -614,7 +621,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
   <canvas id="wasser" aria-hidden="true"></canvas>
   <figure><div class="tonreihe"><button class="ton" id="sperre-ton" aria-label="Regengeräusch einschalten" aria-pressed="false"><svg class="t-aus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="t-an" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg></button><button class="tmr" id="sperre-tmr" aria-label="Bildschirm-Timer: antippen zum Aktivieren, wischen zum Ändern" aria-pressed="false"><span class="rad" aria-hidden="true"><i data-k="-2"></i><i data-k="-1"></i><i data-k="0"></i><i data-k="1"></i><i data-k="2"></i></span><b id="tmr-z">5</b><span class="mn"> MIN</span></button></div><div class="maeander" id="sperre-dach"></div><p class="st">To Dos</p><div class="maeander"></div>
   <button class="auf" id="sperre-auf"><span class="symb"><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h16M13.5 5.5 20 12l-6.5 6.5"/></svg><svg class="kr" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="3.05" stroke-linecap="round" stroke-linejoin="round"><path d="M51 157.55A78 78 0 1 1 168 90M159 81.5l9 9.5 9-9.5"/></svg><svg class="fid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/><path d="M8.5 9v1.2M15.5 9v1.2M12 9v4.2h-1M9 16.2c1.8 1.3 4.2 1.3 6 0"/></svg></span><span id="sperre-txt">Tippen zum Entsperren</span></button>
-  <p class="sv">–&nbsp;&nbsp;Version <span class="app-v">1.28.8</span>&nbsp;&nbsp;–</p>
+  <p class="sv">–&nbsp;&nbsp;Version <span class="app-v">1.29.0</span>&nbsp;&nbsp;–</p>
   <p class="sf" id="sperre-f"></p></figure>
 </div>
 
@@ -2151,7 +2158,29 @@ function zeigen(v){
   $('zitat').hidden=v!=='todo';$('fab').hidden=v!=='todo';
   alles();scrollTo(0,0);
 }
-document.querySelector('nav.tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b)zeigen(b.dataset.v)};
+document.querySelector('nav.tabs').onclick=e=>{if(tabWisch.geschoben){tabWisch.geschoben=false;return}const b=e.target.closest('[data-v]');if(b)zeigen(b.dataset.v)}
+/* Finger auf die Reiterleiste legen und seitlich schieben: die Kapsel läuft nur auf einer Linie mit,
+   begrenzt durch den äußersten linken und rechten Reiter; der Reiter darunter wird sofort aktiv */
+const tabWisch={an:false,geschoben:false,x0:0,px:0,vx:0,lt:0,raf:0};
+{const nav=document.querySelector('nav.tabs'),g=document.createElement('div');g.id='tab-glas';nav.appendChild(g);
+  const knoepfe=()=>[...nav.querySelectorAll('button[data-v]')].filter(b=>!b.hidden);
+  const mitten=()=>{const n=nav.getBoundingClientRect();return knoepfe().map(b=>{const r=b.getBoundingClientRect();return{b,m:r.left-n.left+r.width/2,w:r.width,h:r.height,top:r.top-n.top}})};
+  let M=[],ziel=0,ist=0,dehn=1;
+  const malen=()=>{const k=M[0];if(!k)return;g.style.width=(k.w+8)+'px';g.style.height=(k.h)+'px';g.style.top=k.top+'px';
+    g.style.transform='translateX('+(ist-(k.w+8)/2)+'px) scaleX('+dehn.toFixed(3)+') scaleY('+(2-dehn).toFixed(3)+')'};
+  const schleife=()=>{ist+=(ziel-ist)*.38;dehn+=((1+Math.min(.14,Math.abs(tabWisch.vx)*.00018))-dehn)*.3;malen();
+    if(tabWisch.an||Math.abs(ziel-ist)>.3||Math.abs(dehn-1)>.002)tabWisch.raf=requestAnimationFrame(schleife);else{tabWisch.raf=0;dehn=1;malen()}};
+  const los=()=>{if(!tabWisch.raf)tabWisch.raf=requestAnimationFrame(schleife)};
+  const klemm=x=>Math.max(M[0].m,Math.min(M[M.length-1].m,x));
+  const waehlen=x=>{let b=M[0];for(const k of M)if(Math.abs(k.m-x)<Math.abs(b.m-x))b=k;if(b.b.dataset.v!==ansicht)zeigen(b.b.dataset.v);return b};
+  nav.addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-v]');if(!b)return;M=mitten();if(M.length<2)return;
+    const n=nav.getBoundingClientRect(),x=klemm(e.clientX-n.left);tabWisch.an=true;tabWisch.geschoben=false;tabWisch.x0=e.clientX;tabWisch.px=e.clientX;tabWisch.vx=0;tabWisch.lt=e.timeStamp;
+    const akt=M.find(k=>k.b.dataset.v===ansicht)||M[0];ist=akt.m;ziel=x;dehn=1;malen();g.classList.add('an');los();try{nav.setPointerCapture(e.pointerId)}catch(_){}});
+  nav.addEventListener('pointermove',e=>{if(!tabWisch.an)return;const n=nav.getBoundingClientRect(),dt=Math.max(1,e.timeStamp-tabWisch.lt);
+    tabWisch.vx=(e.clientX-tabWisch.px)/dt*1000;tabWisch.px=e.clientX;tabWisch.lt=e.timeStamp;
+    if(Math.abs(e.clientX-tabWisch.x0)>6)tabWisch.geschoben=true;ziel=klemm(e.clientX-n.left);if(tabWisch.geschoben)waehlen(ziel);los()});
+  const ende=e=>{if(!tabWisch.an)return;tabWisch.an=false;tabWisch.vx=0;const k=waehlen(ziel);ziel=k.m;los();setTimeout(()=>{if(!tabWisch.an)g.classList.remove('an')},260)};
+  nav.addEventListener('pointerup',ende);nav.addEventListener('pointercancel',ende)};
 function alles(){
   {const d=vonKey(heute()),z=n=>String(n).padStart(2,'0');$('datum').textContent=TAGE[d.getDay()]+', '+z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()} // oben links: Wochentag ausgeschrieben, Datum in Zahlen
   $('zitat').textContent=S.zitat;
