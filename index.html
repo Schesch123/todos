@@ -344,6 +344,11 @@ table.hg{border-collapse:collapse;width:100%;font-size:14px}
 .erin li+li{border-top:.5px solid var(--sep)}
 .erin b{flex:none;width:30px;color:var(--sub);font-weight:600}
 .links{display:flex;align-items:center}
+/* Symbolleiste bleibt oben stehen; dahinter scrollen die To-dos weich aus */
+#kopf{position:sticky;top:0;z-index:20;margin:calc(-1*(env(safe-area-inset-top,0px) + 22px)) calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));
+  padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));background:var(--bg)}
+#kopf::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+header{padding-top:8px}
 .links-ib{margin-left:-11px;margin-right:2px}
 .punkt{width:44px;height:44px;margin-left:-14px;display:grid;place-items:center}
 .punkt i{width:8px;height:8px;border-radius:50%;background:var(--gold);opacity:.8}
@@ -391,6 +396,7 @@ table.hg{border-collapse:collapse;width:100%;font-size:14px}
 .sperre .ton .t-an,.sperre .ton.an .t-aus{display:none}
 .sperre .ton.an .t-an{display:block}
 .sperre .ton.an{color:rgba(200,169,107,.75)}
+#b-ton svg{width:22px;height:22px}#b-ton.an{color:var(--gold)}#b-ton .t-an,#b-ton.an .t-aus{display:none}#b-ton.an .t-an{display:block}
 .sperre .st{margin:20px 0;font:400 34px/1.2 "Cormorant Garamond",Georgia,serif;font-style:italic;letter-spacing:1px}
 .sperre .auf{margin:32px auto 0;display:flex;flex-direction:column;align-items:center;gap:10px;color:#c8a96b;font-size:15px;padding:12px 20px}
 .sperre .auf svg{width:46px;height:46px}
@@ -406,14 +412,15 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
 <body>
 
 <main>
-  <header>
-    <div class="bar">
+  <div class="bar" id="kopf">
       <div class="links"><button class="ib links-ib" id="b-fokus" aria-label="Fokus-Modus: alle To-dos von heute nacheinander"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v6M12 16.5v6M1.5 12h6M16.5 12h6" stroke-linecap="round"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></svg></button><span class="sub" id="datum"></span></div>
       <div class="acts">
+        <button class="ib ton" id="b-ton" aria-label="Regenton einschalten" aria-pressed="false"><svg class="t-aus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="t-an" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg></button>
         <button class="ib" id="b-sperre" aria-label="Zum Sperrbildschirm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/><path d="M8.5 9v1.2M15.5 9v1.2M12 9v4.2h-1M9 16.2c1.8 1.3 4.2 1.3 6 0"/></svg></button>
         <button class="ib" id="b-set" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M19.05 10.12 L21.46 10.38 L21.46 13.62 L19.05 13.88 L18.32 15.66 L19.84 17.54 L17.54 19.84 L15.66 18.32 L13.88 19.05 L13.62 21.46 L10.38 21.46 L10.12 19.05 L8.34 18.32 L6.46 19.84 L4.16 17.54 L5.68 15.66 L4.95 13.88 L2.54 13.62 L2.54 10.38 L4.95 10.12 L5.68 8.34 L4.16 6.46 L6.46 4.16 L8.34 5.68 L10.12 4.95 L10.38 2.54 L13.62 2.54 L13.88 4.95 L15.66 5.68 L17.54 4.16 L19.84 6.46 L18.32 8.34Z"/><circle cx="12" cy="12" r="3.1"/></svg></button>
       </div>
-    </div>
+  </div>
+  <header>
     <h1 id="titel">To Dos</h1>
     <p class="zitat" id="zitat"></p>
     <div class="maeander"></div>
@@ -508,7 +515,6 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
   <p class="gt">Leitsatz</p>
   <textarea class="feld" id="set-zitat" rows="3" style="margin-bottom:22px"></textarea>
   <div class="gruppe ico">
-    <label for="set-appton"><span class="lb"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13L7 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></i>Regenton in der App</span><input type="checkbox" class="sw" id="set-appton"></label>
     <div id="set-regen-z"><span class="lb"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.5-6 5.5-10z"/></svg></i>Regen</span><select id="set-regen" class="wahl"><option value="0">nach offenen To-dos</option><option value="100">100 pro Minute</option><option value="200">200 pro Minute</option><option value="300">300 pro Minute</option><option value="400">400 pro Minute</option><option value="500">500 pro Minute</option><option value="600">600 pro Minute</option><option value="700">700 pro Minute</option><option value="800">800 pro Minute</option><option value="900">900 pro Minute</option><option value="1000">1.000 pro Minute</option><option value="1100">1.100 pro Minute</option><option value="1200">1.200 pro Minute</option><option value="1300">1.300 pro Minute</option><option value="1400">1.400 pro Minute</option><option value="1500">1.500 pro Minute</option><option value="2000">2.000 pro Minute</option><option value="2500">2.500 pro Minute</option><option value="3000">3.000 pro Minute</option><option value="3500">3.500 pro Minute</option><option value="4000">4.000 pro Minute</option><option value="4500">4.500 pro Minute</option><option value="5000">5.000 pro Minute</option></select></div>
   </div>
   <div class="gruppe ico">
@@ -544,7 +550,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
     <button id="set-weg" class="rotx"><span id="set-weg-t">Alles löschen</span></button>
   </div>
   <p class="hinweis" style="margin:-14px 4px 22px;text-align:left">Deine Daten liegen nur auf diesem Gerät. Beide Backups enthalten Daten und App. Einmal pro Woche erinnert dich die App, beide herunterzuladen.</p>
-  <p class="hinweis" style="margin:0 4px 10px">To Dos · Version <span class="app-v">1.26.5</span> · Änderung Nr. <span class="app-nr">127</span></p>
+  <p class="hinweis" style="margin:0 4px 10px">To Dos · Version <span class="app-v">1.27.0</span> · Änderung Nr. <span class="app-nr">128</span></p>
 </div>
 
 <div class="sheet" id="s-liste" role="dialog" aria-label="Eigene Liste">
@@ -588,7 +594,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
   <canvas id="wasser" aria-hidden="true"></canvas>
   <figure><div class="tonreihe"><button class="ton" id="sperre-ton" aria-label="Regengeräusch einschalten" aria-pressed="false"><svg class="t-aus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="t-an" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg></button><button class="tmr" id="sperre-tmr" aria-label="Bildschirm-Timer: antippen zum Aktivieren, wischen zum Ändern" aria-pressed="false"><span class="rad" aria-hidden="true"><i data-k="-2"></i><i data-k="-1"></i><i data-k="0"></i><i data-k="1"></i><i data-k="2"></i></span><b id="tmr-z">5</b><span class="mn"> MIN</span></button></div><div class="maeander" id="sperre-dach"></div><p class="st">To Dos</p><div class="maeander"></div>
   <button class="auf" id="sperre-auf"><span class="symb"><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h16M13.5 5.5 20 12l-6.5 6.5"/></svg><svg class="kr" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="3.05" stroke-linecap="round" stroke-linejoin="round"><path d="M51 157.55A78 78 0 1 1 168 90M159 81.5l9 9.5 9-9.5"/></svg><svg class="fid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/><path d="M8.5 9v1.2M15.5 9v1.2M12 9v4.2h-1M9 16.2c1.8 1.3 4.2 1.3 6 0"/></svg></span><span id="sperre-txt">Tippen zum Entsperren</span></button>
-  <p class="sv">–&nbsp;&nbsp;Version <span class="app-v">1.26.5</span>&nbsp;&nbsp;–</p>
+  <p class="sv">–&nbsp;&nbsp;Version <span class="app-v">1.27.0</span>&nbsp;&nbsp;–</p>
   <p class="sf" id="sperre-f"></p></figure>
 </div>
 
@@ -1009,7 +1015,7 @@ function hgSperre(an){const b=document.body;
   if(an&&hgY===null){hgY=scrollY;Object.assign(b.style,{position:'fixed',top:-hgY+'px',left:'0',right:'0',width:'100%'})}
   else if(!an&&hgY!==null){const y=hgY;hgY=null;Object.assign(b.style,{position:'',top:'',left:'',right:'',width:''});scrollTo(0,y)}}
 $('dim').onclick=e=>{ // Tipp auf die abgedunkelte Symbolleiste: Blatt schließen UND das Symbol darunter ausführen
-  const btn=document.elementsFromPoint(e.clientX,e.clientY).map(el=>el.closest&&el.closest('header button')).find(Boolean);
+  const btn=document.elementsFromPoint(e.clientX,e.clientY).map(el=>el.closest&&el.closest('#kopf button')).find(Boolean);
   const war=offen;sheet(null);if(btn&&!(btn.id==='b-set'&&war===$('s-set')))btn.click()};
 /* Sheet nach unten wegwischen */
 let SD=null;
@@ -1190,7 +1196,7 @@ let gesperrt=false,wegSeit=0,sperrAbort=null,nurAnsicht=false;
 function einflug(){
   if(reduziert())return;
   const H=innerHeight,W=innerWidth,cx=W/2,cy=H/2;
-  const sel='header .bar,#titel,#zitat,header .maeander,#v-todo:not([hidden]) .sec,#v-habits:not([hidden])>*,#v-stat:not([hidden])>*,nav.tabs,#fab';
+  const sel='#kopf,#titel,#zitat,header .maeander,#v-todo:not([hidden]) .sec,#v-habits:not([hidden])>*,#v-stat:not([hidden])>*,nav.tabs,#fab';
   const teile=[...document.querySelectorAll(sel)].filter(el=>{if(el.hidden||!el.offsetParent&&getComputedStyle(el).position!=='fixed')return false;const b=el.getBoundingClientRect();return b.bottom>0&&b.top<H&&b.width>0});
   teile.forEach((el,i)=>{const b=el.getBoundingClientRect(),ex=(b.left+b.width/2-cx),ey=(b.top+b.height/2-cy);
     el.animate([{transform:'translate('+(ex*.18).toFixed(1)+'px,'+(ey*.22).toFixed(1)+'px) scale(1.14)',opacity:0,filter:'blur(5px)'},{transform:'none',opacity:1,filter:'blur(0)'}],
@@ -1259,7 +1265,7 @@ $('set-nach').onchange=e=>{S.sperre.nach=+e.target.value;save()};
 $('set-regen').onchange=e=>{S.sperre=S.sperre||{};S.sperre.regen=+e.target.value;save()};
 $('sperre-auf').querySelector('.symb').addEventListener('click',e=>{e.stopPropagation();if(haken('faceidTipp')===true)return;entsperren()}); // nur das Symbol selbst reagiert
 $('sperre-ton').addEventListener('click',e=>{e.stopPropagation();Ton.an?tonAus():tonAn()});
-$('set-appton').addEventListener('change',e=>{tonInApp=e.target.checked;if(tonInApp){if(!Ton.an)tonAn()}else tonAus()});
+$('b-ton').addEventListener('click',()=>{if(Ton.an&&tonInApp)tonAus();else{tonInApp=true;if(!Ton.an)tonAn();else tonKnopf()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){tonInApp=false;tonAus();tmrStopp()}});
 new MutationObserver(()=>{if($('sperre').hidden){tmrStopp();if(!tonInApp)tonAus()}}).observe($('sperre'),{attributes:true,attributeFilter:['hidden']});
 // Sperr-/Ruhebildschirm: nichts verschiebt sich, Statusleiste und Hintergrund komplett schwarz
@@ -1558,7 +1564,7 @@ function tmrAbgelaufen(){
   new MutationObserver(()=>{if(!tmrOffen)b.dataset.warOffen='0'}).observe(b,{attributes:true,attributeFilter:['class']});
 })();
 let tonInApp=false;
-function tonKnopf(){const sw=$('set-appton');if(sw)sw.checked=tonInApp&&Ton.an;const b=$('sperre-ton');if(!b)return;b.parentNode.classList.toggle('mit',Ton.an);b.classList.toggle('an',Ton.an);b.setAttribute('aria-pressed',Ton.an);b.setAttribute('aria-label',Ton.an?'Regengeräusch ausschalten':'Regengeräusch einschalten')}
+function tonKnopf(){{const k=$('b-ton'),a=tonInApp&&Ton.an;if(k){k.classList.toggle('an',a);k.setAttribute('aria-pressed',a);k.setAttribute('aria-label',a?'Regenton ausschalten':'Regenton einschalten')}}const b=$('sperre-ton');if(!b)return;b.parentNode.classList.toggle('mit',Ton.an);b.classList.toggle('an',Ton.an);b.setAttribute('aria-pressed',Ton.an);b.setAttribute('aria-label',Ton.an?'Regengeräusch ausschalten':'Regengeräusch einschalten')}
 function tonTropfen(d,dach){ // leises Aufprallgeräusch passend zum sichtbaren Tropfen
   if(!Ton.an)return;const c=Ton.ctx,t=c.currentTime,s=c.createBufferSource();s.buffer=Ton.buf;
   const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=dach?2600+Math.random()*1800:900+Math.random()*1300;bp.Q.value=dach?2.2:1.4;
