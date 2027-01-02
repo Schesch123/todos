@@ -577,7 +577,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
     <button id="set-weg" class="rotx"><span id="set-weg-t">Alles löschen</span></button>
   </div>
   <p class="hinweis" style="margin:-14px 4px 22px;text-align:left">Deine Daten liegen nur auf diesem Gerät. Beide Backups enthalten Daten und App. Einmal pro Woche erinnert dich die App, beide herunterzuladen.</p>
-  <p class="hinweis" style="margin:0 4px 10px">To Dos · Version <span class="app-v">1.29.2</span> · Änderung Nr. <span class="app-nr">140</span></p>
+  <p class="hinweis" style="margin:0 4px 10px">To Dos · Version <span class="app-v">1.29.3</span> · Änderung Nr. <span class="app-nr">141</span></p>
 </div>
 
 <div class="sheet" id="s-liste" role="dialog" aria-label="Eigene Liste">
@@ -590,6 +590,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
 <div class="sheet" id="s-bild" role="dialog" aria-label="Heute als Bild">
   <div class="grab"></div>
   <div class="shd"><span style="width:60px"></span><b id="bild-titel">Heute als Bild</b><button class="lk b" data-zu>Fertig</button></div>
+  <div class="seg" id="bild-seg" hidden style="margin:0 0 12px"><button data-skala="1">Mit Farbskala</button><button data-skala="0">Ohne</button></div>
   <img id="bild-img" alt="Bild der heutigen To-dos" style="width:100%;border-radius:12px;box-shadow:var(--shadow);display:block">
   <button class="btn" id="bild-teilen" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16"/><path d="M12 14V2.5M8.5 6L12 2.5 15.5 6"/></svg>Teilen</button>
   <p class="hinweis" id="bild-hinweis">Tipp: Bild lange drücken, um es in Fotos zu sichern.</p>
@@ -621,7 +622,7 @@ select.wahl{font:inherit;font-size:15px;color:var(--sub);background:none;border:
   <canvas id="wasser" aria-hidden="true"></canvas>
   <figure><div class="tonreihe"><button class="ton" id="sperre-ton" aria-label="Regengeräusch einschalten" aria-pressed="false"><svg class="t-aus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="t-an" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg></button><button class="tmr" id="sperre-tmr" aria-label="Bildschirm-Timer: antippen zum Aktivieren, wischen zum Ändern" aria-pressed="false"><span class="rad" aria-hidden="true"><i data-k="-2"></i><i data-k="-1"></i><i data-k="0"></i><i data-k="1"></i><i data-k="2"></i></span><b id="tmr-z">5</b><span class="mn"> MIN</span></button></div><div class="maeander" id="sperre-dach"></div><p class="st">To Dos</p><div class="maeander"></div>
   <button class="auf" id="sperre-auf"><span class="symb"><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h16M13.5 5.5 20 12l-6.5 6.5"/></svg><svg class="kr" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="3.05" stroke-linecap="round" stroke-linejoin="round"><path d="M51 157.55A78 78 0 1 1 168 90M159 81.5l9 9.5 9-9.5"/></svg><svg class="fid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/><path d="M8.5 9v1.2M15.5 9v1.2M12 9v4.2h-1M9 16.2c1.8 1.3 4.2 1.3 6 0"/></svg></span><span id="sperre-txt">Tippen zum Entsperren</span></button>
-  <p class="sv">–&nbsp;&nbsp;Version <span class="app-v">1.29.2</span>&nbsp;&nbsp;–</p>
+  <p class="sv">–&nbsp;&nbsp;Version <span class="app-v">1.29.3</span>&nbsp;&nbsp;–</p>
   <p class="sf" id="sperre-f"></p></figure>
 </div>
 
@@ -1911,7 +1912,7 @@ function hdZeigen(){const d=!!S.bildDunkel;$('set-hd').classList.toggle('dunkel'
 let bildName='';
 $('set-hd').onclick=e=>{e.stopPropagation();S.bildDunkel=!S.bildDunkel;save();hdZeigen()};
 $('set-teilen').onclick=()=>{
-  const c=bildMalen();$('bild-img').src=c.toDataURL('image/png');bildBlob=null;bildName='heute-'+heute()+'.png';$('bild-titel').textContent='Heute als Bild';$('bild-hinweis').textContent='Tipp: Bild lange drücken, um es in Fotos zu sichern.';
+  const c=bildMalen();$('bild-img').src=c.toDataURL('image/png');bildBlob=null;bildName='heute-'+heute()+'.png';$('bild-seg').hidden=true;$('bild-titel').textContent='Heute als Bild';$('bild-hinweis').textContent='Tipp: Bild lange drücken, um es in Fotos zu sichern.';
   c.toBlob(b=>{bildBlob=b},'image/png');
   sheet('s-bild');
 };
@@ -2078,6 +2079,7 @@ function renderRating(){const R=ratingDaten(),th=rFarben(),t=heute(),J=+t.slice(
     for(let m=0;m<12;m++){const x=rTitelMonat(y,m);if(x.av!=null)inh+=rKarte('',x.t+rAvHTML(x.av),rSvgMonat(th,y,m),'mon:'+y+':'+m)}
     return'<div class="hsek" data-hk="rj'+y+'"><h2><button class="hkopf" data-hk-btn="rj'+y+'"><svg class="rordner" viewBox="0 0 28 22" aria-hidden="true"><defs><linearGradient id="rog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4fa"/><stop offset="1" stop-color="#3a9bf0"/></linearGradient></defs><path d="M1 4.2C1 2.4 2.4 1 4.2 1h6.1c.9 0 1.7.4 2.3 1l1.5 1.6h9.7c1.8 0 3.2 1.4 3.2 3.2V6H1z" fill="#2f86db"/><rect x="1" y="5" width="26" height="16" rx="3.2" fill="url(#rog)"/><rect x="1" y="5" width="26" height="1.4" rx=".7" fill="#fff" opacity=".35"/></svg>'+y+'<span class="hchev" aria-hidden="true" style="color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button></h2><div class="hinhalt">'+inh+'</div></div>'}).join('');
   hzuZeigen()}
+$('bild-seg').onclick=e=>{const b=e.target.closest('[data-skala]');if(!b||!rBildWas)return;S.rSkala=b.dataset.skala==='1';save();rBild(rBildWas,true)};
 $('r-hell').onchange=e=>{S.rHell=e.target.checked;save();renderRating()};
 $('v-rating').addEventListener('click',e=>{const t=e.target;
   const c=t.closest('[data-cam]');if(c){rBild(c.dataset.cam);return}
@@ -2086,19 +2088,22 @@ $('v-rating').addEventListener('click',e=>{const t=e.target;
   const v=t.closest('[data-v]');if(v){const R=ratingDaten(),k=rSel||heute(),w=+v.getAttribute('data-v');if(R[k]===w)delete R[k];else R[k]=w;save();renderRating();return}
   const d=t.closest('[data-k]');if(d){const k=d.getAttribute('data-k');rSel=k===heute()?null:k;renderRating();window.scrollTo({top:0,behavior:'smooth'})}});
 /* Bild von genau einem Kasten (im gewählten Hell/Dunkel), zum Teilen oder Speichern */
-async function rBild(was){const th=rFarben(),p=was.split(':');let titel,body,av=null,name;
+let rBildWas='';
+async function rBild(was,neu){rBildWas=was;const th=rFarben(),p=was.split(':'),sk=!!S.rSkala;let titel,body,av=null,name;
   if(p[0]==='heute'){titel=rHeuteTitel();body=rSvgHeute(th,ratingDaten()[rSel||heute()]||null);name='Day Rating '+(rSel||heute())}
   else if(p[0]==='jahr'){titel=p[1];body=rSvgJahr(th,+p[1],null);name='Day Rating '+p[1]}
   else{const J=+p[1],m=+p[2],x=rTitelMonat(J,m);titel=x.t;av=x.av;body=rSvgMonat(th,J,m);name='Day Rating '+x.t}
-  const P=16,TH=34,W=body.W+2*P,H=TH+body.H+P,e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const P=16,SK=sk?72:0,TH=34+SK,W=body.W+2*P,H=TH+body.H+P,e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   let kopf='<text x="'+P+'" y="26" font-size="15" font-weight="600" fill="'+th.ink+'">'+e(titel)+'</text>';
   if(av!=null){const tw=titel.length*8.2+P+10;kopf+='<rect x="'+tw+'" y="15" width="12" height="12" rx="3" fill="'+RF[Math.max(1,Math.min(10,Math.round(av)))-1]+'"/><text x="'+(tw+17)+'" y="26" font-size="13" fill="'+th.sub+'">Ø '+av.toFixed(1).replace('.',',')+'</text>'}
+  if(sk){const sh=rSvgHeute(th,null);kopf+='<svg x="'+P+'" y="44" width="'+sh.W+'" height="'+sh.H+'" viewBox="0 0 '+sh.W+' '+sh.H+'" overflow="visible">'+sh.h.replace(/ data-v="\d+"/g,'')+'</svg>'}
   const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" font-family="'+RFONT+'"><rect width="'+W+'" height="'+H+'" fill="'+th.card+'"/>'+kopf+'<svg x="'+P+'" y="'+TH+'" width="'+body.W+'" height="'+body.H+'" viewBox="0 0 '+body.W+' '+body.H+'" overflow="visible">'+body.h+'</svg></svg>';
   try{const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();
     const f=3,cv=document.createElement('canvas');cv.width=W*f;cv.height=H*f;const x=cv.getContext('2d');x.fillStyle=th.card;x.fillRect(0,0,cv.width,cv.height);x.scale(f,f);x.drawImage(img,0,0,W,H);
     const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.92));
     bildBlob=blob;bildName=name+'.jpg';$('bild-img').src=cv.toDataURL('image/jpeg',.92);
-    $('bild-titel').textContent=titel+' als Bild';$('bild-hinweis').textContent='Tipp: Bild lange drücken, um es in Fotos zu sichern.';sheet('s-bild');
+    $('bild-titel').textContent=titel+' als Bild';$('bild-hinweis').textContent='Tipp: Bild lange drücken, um es in Fotos zu sichern.';
+    $('bild-seg').hidden=false;document.querySelectorAll('#bild-seg button').forEach(b=>b.classList.toggle('on',(b.dataset.skala==='1')===sk));if(!neu)sheet('s-bild');
   }catch(err){if(!err||err.name!=='AbortError')toast('Bild konnte nicht erstellt werden')}}
 
 function hzuZeigen(){S.hzu=S.hzu||{};document.querySelectorAll('.hsek').forEach(el=>el.classList.toggle('zu',!!S.hzu[el.dataset.hk]))}
